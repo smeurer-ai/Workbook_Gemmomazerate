@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gemmomazerate Kompendium – Stephanie Meurer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dunkelrot: #A01400;
+            --dunkelrot-tief: #8C1400;
+            --naturgruen: #4A7C59;
+            --naturgruen-hell: #5E9970;
+            --creme: #F5F0EB;
+            --hellgrau: #E7E6E6;
+            --anthrazit: #44546A;
+            --weiss: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Raleway', Arial, sans-serif;
+            background: var(--creme);
+            color: var(--anthrazit);
+            min-height: 100vh;
+        }
+
+        /* ── KOPFZEILE ── */
+        header {
+            background: var(--weiss);
+            border-bottom: 4px solid var(--dunkelrot);
+            padding: 28px 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .logo-bereich h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 2.2em;
+            color: var(--dunkelrot);
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+        }
+
+        .logo-bereich p {
+            font-family: 'Raleway', sans-serif;
+            font-weight: 400;
+            font-size: 0.85em;
+            color: var(--anthrazit);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .kopf-meta {
+            text-align: right;
+            font-size: 0.8em;
+            color: var(--anthrazit);
+            line-height: 1.6;
+        }
+
+        .kopf-meta a {
+            color: var(--dunkelrot);
+            text-decoration: none;
+        }
+
+        /* ── NAVIGATION ── */
+        .nav-leiste {
+            background: var(--dunkelrot);
+            padding: 0 40px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2px;
+            overflow-x: auto;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: none;
+            color: rgba(255,255,255,0.75);
+            padding: 12px 14px;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 500;
+            font-size: 0.78em;
+            letter-spacing: 0.05em;
+            transition: all 0.2s;
+            white-space: nowrap;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-btn:hover {
+            color: white;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .nav-btn.aktiv {
+            color: white;
+            border-bottom: 3px solid var(--creme);
+            background: rgba(255,255,255,0.15);
+        }
+
+        /* ── SUCHFELD ── */
+        .such-container {
+            background: var(--weiss);
+            border-bottom: 1px solid var(--hellgrau);
+            padding: 14px 40px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .such-container label {
+            font-size: 0.85em;
+            font-weight: 600;
+            color: var(--anthrazit);
+            white-space: nowrap;
+        }
+
+        .suchfeld {
+            flex: 1;
+            padding: 9px 16px;
+            border: 2px solid var(--hellgrau);
+            border-radius: 4px;
+            background: var(--creme);
+            color: var(--anthrazit);
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.9em;
+            transition: border-color 0.2s;
+        }
+
+        .suchfeld:focus {
+            outline: none;
+            border-color: var(--naturgruen);
+        }
+
+        /* ── HAUPTINHALT ── */
+        .inhalt {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 36px 40px;
+        }
+
+        .abschnitt { display: none; }
+        .abschnitt.aktiv { display: block; animation: einblenden 0.3s ease; }
+
+        @keyframes einblenden {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── ABSCHNITT-ÜBERSCHRIFT ── */
+        .abschnitt-titel {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 300;
+            font-size: 1.9em;
+            color: var(--dunkelrot);
+            border-bottom: 2px solid var(--dunkelrot);
+            padding-bottom: 10px;
+            margin-bottom: 28px;
+        }
+
+        /* ── DOSIERUNGSTABELLE ── */
+        .dos-tabelle {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0 28px;
+            font-size: 0.88em;
+        }
+
+        .dos-tabelle th {
+            background: var(--dunkelrot);
+            color: var(--weiss);
+            padding: 11px 16px;
+            text-align: left;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+
+        .dos-tabelle td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--hellgrau);
+            color: var(--anthrazit);
+            background: var(--weiss);
+        }
+
+        .dos-tabelle tr:nth-child(even) td { background: var(--creme); }
+        .dos-tabelle td:first-child { font-weight: 600; color: var(--dunkelrot); width: 38%; }
+
+        .warn-box {
+            background: #FDF3F2;
+            border-left: 4px solid var(--dunkelrot);
+            padding: 16px 20px;
+            border-radius: 0 4px 4px 0;
+            font-size: 0.88em;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+        .warn-box strong { color: var(--dunkelrot); display: block; margin-bottom: 6px; }
+
+        /* ── HEILPFLANZEN-KARTE ── */
+        .heilpflanzen-karte {
+            background: var(--weiss);
+            border-top: 4px solid var(--naturgruen);
+            border-radius: 0 0 6px 6px;
+            padding: 28px 32px;
+            margin-bottom: 32px;
+            box-shadow: 0 2px 12px rgba(74,124,89,0.08);
+        }
+
+        .pflanze-titel {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-weight: 400;
+            font-size: 1.75em;
+            color: var(--dunkelrot);
+            margin-bottom: 4px;
+        }
+
+        .pflanze-beiname {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1em;
+            color: var(--naturgruen);
+            font-weight: 300;
+            margin-bottom: 18px;
+        }
+
+        .pflanzen-meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            background: var(--creme);
+            border-radius: 4px;
+            font-size: 0.83em;
+        }
+
+        .meta-feld { display: flex; flex-direction: column; gap: 2px; }
+        .meta-label { font-weight: 700; color: var(--anthrazit); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.75em; }
+        .meta-wert { color: var(--anthrazit); }
+
+        /* ── KLAPPBEREICH ── */
+        .klapp-btn {
+            width: 100%;
+            background: var(--creme);
+            border: 1px solid var(--hellgrau);
+            border-left: 4px solid var(--naturgruen);
+            color: var(--anthrazit);
+            padding: 13px 18px;
+            cursor: pointer;
+            font-family: 'Raleway', sans-serif;
+            font-weight: 600;
+            font-size: 0.88em;
+            text-align: left;
+            margin-top: 10px;
+            border-radius: 0 4px 4px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.2s;
+            letter-spacing: 0.03em;
+        }
+
+        .klapp-btn:hover { background: #EDE8E3; }
+        .klapp-btn.aktiv { background: var(--naturgruen); color: var(--weiss); border-left-color: var(--dunkelrot); }
+
+        .klapp-inhalt {
+            display: none;
+            padding: 16px 20px;
+            background: var(--weiss);
+            border-left: 4px solid var(--naturgruen);
+            border-right: 1px solid var(--hellgrau);
+            border-bottom: 1px solid var(--hellgrau);
+            border-radius: 0 0 4px 0;
+        }
+
+        .klapp-inhalt.sichtbar { display: block; }
+
+        .klapp-inhalt ul {
+            margin: 0 0 12px 18px;
+            color: var(--anthrazit);
+            font-size: 0.88em;
+            line-height: 1.7;
+        }
+
+        .klapp-inhalt li { margin-bottom: 5px; }
+        .klapp-inhalt li::marker { color: var(--naturgruen); }
+
+        .klapp-btn.kontra { border-left-color: var(--dunkelrot); }
+        .klapp-btn.kontra.aktiv { background: var(--dunkelrot); border-left-color: var(--naturgruen); }
+        .klapp-inhalt.kontra { border-left-color: var(--dunkelrot); }
+
+        /* ── NOTIZFELD ── */
+        .notizfeld {
+            width: 100%;
+            min-height: 80px;
+            padding: 10px 14px;
+            margin-top: 10px;
+            border: 2px dashed var(--naturgruen);
+            border-radius: 4px;
+            background: #F6FBF8;
+            color: var(--anthrazit);
+            font-family: 'Raleway', sans-serif;
+            font-size: 0.87em;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .notizfeld:focus {
+            outline: none;
+            border-color: var(--dunkelrot);
+            background: #FDF8F5;
+        }
+
+        .notiz-label {
+            font-size: 0.75em;
+            font-weight: 700;
+            color: var(--naturgruen);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-top: 8px;
+            display: block;
+        }
+
+        /* ── STICHWORTREGISTER ── */
+        .register-gitter {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+            margin-top: 24px;
+        }
+
+        .register-eintrag {
+            background: var(--weiss);
+            padding: 16px 18px;
+            border-radius: 4px;
+            border-left: 4px solid var(--naturgruen);
+            box-shadow: 0 1px 6px rgba(68,84,106,0.06);
+            transition: all 0.2s;
+        }
+
+        .register-eintrag:hover {
+            transform: translateX(4px);
+            box-shadow: 0 3px 12px rgba(74,124,89,0.15);
+        }
+
+        .register-stichwort {
+            font-weight: 700;
+            color: var(--dunkelrot);
+            font-size: 0.92em;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .register-mittel {
+            color: var(--anthrazit);
+            font-size: 0.83em;
+            line-height: 1.5;
+        }
+
+        /* ── FUSSZEILE ── */
+        footer {
+            background: var(--weiss);
+            border-top: 2px solid var(--dunkelrot);
+            padding: 16px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.78em;
+            color: var(--anthrazit);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        footer a { color: var(--dunkelrot); text-decoration: none; }
+
+        .rechtl-hinweis {
+            background: var(--hellgrau);
+            border-left: 4px solid var(--anthrazit);
+            padding: 14px 20px;
+            font-size: 0.8em;
+            border-radius: 0 4px 4px 0;
+            margin: 28px 0 0;
+            color: var(--anthrazit);
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            .nav-leiste { padding: 0 20px; }
+            .such-container { padding: 14px 20px; }
+            .inhalt { padding: 24px 20px; }
+            footer { padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- KOPFZEILE -->
+<header>
+    <div class="logo-bereich">
+        <h1>Gemmomazerate Kompendium</h1>
+        <p>Die 19 Gemmomazerate nach Dr. med. Pier Paolo Pilotti · Pilotti-Methode</p>
+    </div>
+    <div class="kopf-meta">
+        <strong>Stephanie Meurer</strong><br>
+        Heilpraktikerin &amp; Dozentin<br>
+        <a href="http://www.meurer-heilpraktikerin.de">www.meurer-heilpraktikerin.de</a>
+    </div>
+</header>
+
+<!-- NAVIGATION -->
+<div class="nav-leiste" id="navLeiste"></div>
+
+<!-- SUCHFELD -->
+<div class="such-container">
+    <label for="suchfeld">🔍 Suche:</label>
+    <input type="text" class="suchfeld" id="suchfeld" placeholder="Nach Indikation, Pflanze oder Symptom suchen...">
+</div>
+
+<!-- HAUPTINHALT -->
+<div class="inhalt" id="hauptinhalt">
+
+    <!-- DOSIERUNGSÜBERSICHT -->
+    <div id="abschnitt-dosierung" class="abschnitt aktiv">
+        <h2 class="abschnitt-titel">Dosierungsübersicht (Pilotti-Methode)</h2>
+
+        <table class="dos-tabelle">
+            <thead>
+                <tr><th>Gruppe / Situation</th><th>Dosierung</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Erwachsene – Akut</td><td>8–20 × 2 Sprühstöße pro Tag (über den Tag verteilt / rhythmisiert)</td></tr>
+                <tr><td>Erwachsene – Chronisch</td><td>5 × 2 Sprühstöße pro Tag (Mindestdosis), bei Bedarf steigern</td></tr>
+                <tr><td>Kinder ab 7 Jahren – Akut</td><td>bis 7 × 2 Sprühstöße pro Tag</td></tr>
+                <tr><td>Kinder ab 7 Jahren – Chronisch</td><td>2 × 2 Sprühstöße pro Tag</td></tr>
+                <tr><td>Kleinkinder (6 Monate – 7 Jahre) – Akut</td><td>bis 3 × 1 Sprühstoß pro Tag</td></tr>
+                <tr><td>Kleinkinder (6 Monate – 7 Jahre) – Chronisch</td><td>2 × 1 Sprühstoß pro Tag – ggf. auf Bauchdecke oder Ellenbogenbeuge</td></tr>
+                <tr><td>Therapiedauer – Akut</td><td>Maximal 4–6 Wochen | Nach Beschwerdefreiheit noch 2–3 Tage weiterführen</td></tr>
+                <tr><td>Therapiedauer – Chronisch</td><td>2 Wochen Einnahme / 2 Wochen Pause (oder 5 Tage / 2 Tage Pause) | Über Monate möglich</td></tr>
+                <tr><td>Alkoholgehalt (Pilotti)</td><td>15 Vol.-% – deutlich niedriger als klassisch (35–45 Vol.-%)</td></tr>
+                <tr><td>Konzentration (Pilotti)</td><td>20 % Souche-Mère – doppelt so hoch konzentriert wie klassisch (10 %)</td></tr>
+            </tbody>
+        </table>
+
+        <div class="warn-box">
+            <strong>⚠ Allgemeine Kontraindikation für alle Gemmomazerate</strong>
+            Schwangerschaft und Stillzeit – Gemmomazerate haben eine ausleitende Wirkung!<br>
+            Ausnahmen nur in Einzelfällen nach individueller Abwägung durch erfahrene Therapeuten.<br>
+            Kombination mit anderen Therapieformen: grundsätzlich möglich und erwünscht.
+        </div>
+    </div>
+
+    <!-- PFLANZENKARTEN werden per JavaScript eingefügt -->
+    <div id="pflanzen-abschnitte"></div>
+
+    <!-- STICHWORTREGISTER -->
+    <div id="abschnitt-register" class="abschnitt">
+        <h2 class="abschnitt-titel">Stichwortregister</h2>
+        <p style="font-size:0.85em; color:var(--anthrazit); margin-bottom:16px;">Häufige Krankheitsbilder und Symptome mit den empfohlenen Gemmomazeraten. Die erste Nennung ist meist das Hauptmittel.</p>
+        <div id="register-gitter" class="register-gitter"></div>
+    </div>
+
+</div>
+
+<!-- FUSSZEILE -->
+<footer>
+    <span>© Stephanie Meurer 2025 | Interaktives Gemmomazerate Workbook</span>
+    <span>Quellen: Pilotti &amp; Meurer (2024) · Kederer Flyer (2024) · Vorlesungsunterlagen Isolde Richter (2025)</span>
+</footer>
+
+<script>
+// ════════════════════════════════════════════
+//  DATENBASIS – alle 19 Gemmomazerate
+// ════════════════════════════════════════════
+const pflanzen = [
+  {
+    name: "Betula pubescens Ehrh.",
+    beiname: "Moorbirke · »Die Jugendliche«",
+    pzn: "PZN 13306143",
+    hauptwirkort: "Haut, Schleimhaut, Drüsen",
+    planet: "Mond, Merkur, Saturn",
+    alchemie: "Merkur, Sal",
+    indikationen: [
+      "DRÜSEN / IMMUNSYSTEM: Immunschwäche, endokrine Schwäche, Lymphatismus, Fieber, Pfeiffersches Drüsenfieber",
+      "HAUT / SCHLEIMHAUT: Hauterkrankungen, nässende Ekzeme, Mundschleimhautentzündung, Polypen",
+      "KNOCHEN / WACHSTUM: Wachstumsschmerzen (Kinder/Jugendliche), Knochenregeneration, Karies, Verkalkung in Weichteilen",
+      "NERVEN / PSYCHE: Schulkopfschmerzen, geistige Müdigkeit, depressive Verstimmungen, Frühjahrsmüdigkeit",
+      "STOFFWECHSEL: Blutreinigend, schleimhautreinigend, Ausleitung über Niere und Haut, Ödeme",
+      "ALLERGIE: Antihistaminische Wirkung, entzündungshemmend, Allergien"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit (ausleitende Wirkung!)",
+      "Bekannte Überempfindlichkeit gegen Birkenpollenallergene (Kreuzreaktion möglich)"
+    ],
+    kombinationen: [
+      "Ficus carica – bei Depressionen, Nerventonikum",
+      "Ribes nigrum – bei Pfeifferschem Drüsenfieber",
+      "Juniperus communis – bei Pilzinfektionen"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Piper methysticum, Lavandula, Pulsatilla, Calcium phosphoricum (Schulkopfschmerz)",
+      "Spagyrisch: Vincetoxicum, Avena sativa, China, Filipendula ulmaria (Drüsenfieber)"
+    ]
+  },
+  {
+    name: "Corylus avellana",
+    beiname: "Gewöhnliche Hasel · »Die Luftige«",
+    pzn: "PZN 13306166",
+    hauptwirkort: "Lunge, Leber",
+    planet: "Mond, Merkur, Mars, Jupiter",
+    alchemie: "Merkur, Sulfur",
+    indikationen: [
+      "LUNGE: Chronische Bronchitis, Asthma mit Lungenemphysem, COPD, verbesserte Elastizität des Parenchyms",
+      "GEFÄSSE: Blutgefäß-tonisierend, adstringierend, offenes Bein, pAVK, Pfortaderstau",
+      "BLUT: Reguliert Blutgerinnung, Eiweiß- und Fettstoffwechsel regulierend",
+      "ENTZÜNDUNG: Entzündungshemmend, fiebersenkend, reinigend",
+      "NEUROLOGIE: Restless Legs (Übersäuerung-Thematik)"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Allergie gegen Haselpollenallergene"
+    ],
+    kombinationen: [
+      "Vaccinium myrtillus + Vitis vinifera – bei offenen Beinen, pAVK",
+      "Vaccinium vitis-idaea – bei Lungenfibrose"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Passionsblume, Hafer, Kamille, Lavendel (Restless Legs)",
+      "Tilia tomentosa – kann zusätzlich ergänzt werden bei nervösem Hintergrund"
+    ]
+  },
+  {
+    name: "Ficus carica",
+    beiname: "Echter Feigenbaum · »Die Glückliche«",
+    pzn: "PZN 13306172",
+    hauptwirkort: "Magen, Darm, Nervensystem",
+    planet: "Sonne, Merkur, Mond",
+    alchemie: "Merkur, Sulfur",
+    indikationen: [
+      "MAGEN / DARM: Reizdarm, Reizmagen, Darmgeschwüre, Gärungsdyspepsie, Colitis ulcerosa, Morbus Crohn",
+      "NERVEN / PSYCHE: Depressive Verstimmungen, Nervenschwäche (mit Betula), Schlafstörungen (Einschlafen), Phantomschmerzen",
+      "KINDER: Dreimonatskoliken, nervöser Durchfall bei Frühchen (Anwendung über Füße/Bauch)",
+      "PSYCHOSOMATIK: Psychosomatische Beschwerden des Verdauungstraktes",
+      "SCHLEIMHAUT: Magenschleimhautentzündung"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Überempfindlichkeit gegen Feigenlatex"
+    ],
+    kombinationen: [
+      "Tilia tomentosa – bei Reizdarm, psychosomatischen Beschwerden",
+      "Rubus idaeus – bei Dreimonatskoliken",
+      "Juglans regia – bei Colitis ulcerosa, Morbus Crohn",
+      "Salix caprea – bei Magenschleimhautentzündung"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Mandragora, Melissa, Carduus marianus, Kalium phosphoricum (Reizdarm)"
+    ]
+  },
+  {
+    name: "Fraxinus excelsior",
+    beiname: "Gewöhnliche Esche · »Die Gelenkige«",
+    pzn: "PZN 13306189",
+    hauptwirkort: "Stoffwechsel, Gelenke, Entgiftung",
+    planet: "Sonne, Jupiter, Saturn",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "GELENKE: Gicht, Arthritis, Arthrose, Rheuma, chronische Polyarthritis (mit Ribes nigrum)",
+      "STOFFWECHSEL: Entgiftung, Diätunterstützung, erhöhte Cholesterin- und Harnsäurewerte",
+      "NIERE: Schwache Nierenausscheidung, Nierensteine, Nierengrieß",
+      "ENTZÜNDUNG: Entzündungshemmend, antirheumatisch",
+      "HAUT: Antientzündlich bei Hauterkrankungen im Rahmen von Stoffwechselstörungen"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Chronische Niereninsuffizienz (Anwendung nur unter Kontrolle)"
+    ],
+    kombinationen: [
+      "Ribes nigrum – klassisch bei Gicht und rheumatischen Erkrankungen",
+      "Juniperus communis – bei erhöhten Cholesterinwerten, Nierensteinen",
+      "Salix caprea – bei Gicht"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Harpagophytum, Equisetum, Solidago virgaurea (Gicht, Rheuma)"
+    ]
+  },
+  {
+    name: "Juglans regia L.",
+    beiname: "Walnussbaum · »Die Abgrenzende«",
+    pzn: "PZN 13930054",
+    hauptwirkort: "Lymphsystem, Darm",
+    planet: "Sonne, Merkur, Jupiter",
+    alchemie: "Merkur, Sulfur, Sal",
+    indikationen: [
+      "LYMPH / IMMUNSYSTEM: Lymphatische Schwäche, Demenz (mit Ribes nigrum), Neurodermitis",
+      "DARM: Gestörte Darmflora, Pilzbefall Darm, Morbus Crohn, Colitis ulcerosa, Eiterungen",
+      "HAUT: Neurodermitis, chronische Hauterkrankungen",
+      "ABGRENZUNG: Hilft Menschen, gesunde Grenzen zu setzen und sich nicht zu verausgaben",
+      "NERVENSYSTEM: Nervenschwäche (mit Vitis vinifera)"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Walnussallergie (Kreuzreaktion möglich)"
+    ],
+    kombinationen: [
+      "Ribes nigrum – bei Neurodermitis, Demenz",
+      "Vaccinium vitis-idaea – bei geschädigter Darmschleimhaut",
+      "Ficus carica + Vitis vinifera – bei Colitis ulcerosa"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Acer campestre, Juglans regia-Tinkturen, Viola tricolor (Neurodermitis)"
+    ]
+  },
+  {
+    name: "Juniperus communis",
+    beiname: "Gemeiner Wacholder · »Die Reinigende«",
+    pzn: "PZN 13306195",
+    hauptwirkort: "Leber, Niere, Darm",
+    planet: "Mars, Sonne, Saturn",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "LEBER: Leberregeneration, Hepatitis, Leberzirrhose, Leberinsuffizienz, Entgiftung",
+      "NIERE / BLASE: Harnwegsinfekte, chronische Nierenbeckenentzündung, Wassersucht, Nierengrieß",
+      "GELENKE / HAUT: Gicht, Arthritis, chronische Polyarthritis, Ekzeme, Akne, Urtikaria",
+      "STOFFWECHSEL: Appetitanregend, harntreibend, blutreinigend, Bluthochdruck durch Nierenerkrankung",
+      "DARM: Nach Darmoperationen (Lähmung), Entgiftungsprozesse"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit (stark ausleitend!)",
+      "Akute Nierenentzündungen – Glomerulonephritis (hier nur in Kombination)",
+      "Schwere Nierenerkrankungen"
+    ],
+    kombinationen: [
+      "Fraxinus excelsior – bei Gicht, erhöhtem Cholesterin",
+      "Ribes nigrum – bei Entzündungen",
+      "Betula pubescens – bei Pilzinfektionen"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Viola tricolor, Arnica, Aqua maris (Akne)",
+      "Spagyrisch: Taraxacum, Nux vomica, Chelidonium (Hepatitis)"
+    ]
+  },
+  {
+    name: "Pinus montana",
+    beiname: "Bergkiefer / Latschenkiefer · »Die Bewegliche«",
+    pzn: "PZN 13306203",
+    hauptwirkort: "Sehnen, Bänder, Knochen, Gelenke",
+    planet: "Sonne, Mars, Saturn",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "BEWEGUNGSAPPARAT: Arthrose der großen Gelenke, Arthritis, Rheumatismus, Bandscheibenbeschwerden",
+      "KNOCHEN: Stärkt Knochengewebe, Osteoporose (mit Drüsenunterstützung), fördert Gewebswachstum",
+      "SEHNEN / BÄNDER: Verlangsamt Gelenkknorpelabbau, Tendinopathien",
+      "HNO: Mittelohrentzündungen, Halsschmerzen, Herpes, Warzen, Furunkulose",
+      "ALLGEMEIN: Allgemein stärkend, durchblutungsfördernd, antiseptisch, schweißtreibend"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Bekannte Koniferenallergie"
+    ],
+    kombinationen: [
+      "Ribes nigrum – bei akuten Infekten im HNO-Bereich",
+      "Rosa canina – bei Halsschmerzen",
+      "Rubus idaeus + Pinus sylvestris – bei Gefühllosigkeit gegenüber eigenem Kind"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Harpagophytum, Equisetum, Agaricus muscarius, Hypericum, Silicea (Bandscheibe)"
+    ]
+  },
+  {
+    name: "Quercus petraea",
+    beiname: "Trauben-Eiche · »Die Starke«",
+    pzn: "PZN 13930060",
+    hauptwirkort: "HPA-Achse, Haut, Nervensystem",
+    planet: "Sonne, Mars, Saturn",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "HPA-ACHSE: Nebennierenrinde, Cortisol-Regulation, Erschöpfungszustände, Nervenschwäche",
+      "PSYCHE: Depressive Verstimmungen, Ohnmachtsneigung, Schwäche mit Durchfall",
+      "HAUT: Chronische Hauterkrankungen, psoriasisähnliche Bilder",
+      "NERVEN: Nervenstärkend, Tonikum bei allgemeiner Schwäche",
+      "IMMUNSYSTEM: Tonikum bei chronischer Immunschwäche"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Keine bekannten spezifischen Kontraindikationen – individuelle Verträglichkeit beachten"
+    ],
+    kombinationen: [
+      "Rosmarinus officinalis + Sequoiadendron giganteum – bei vorzeitiger Alterung des Mannes",
+      "Olea europaea – bei Morbus Parkinson",
+      "Ribes nigrum – bei allgemeiner Erschöpfung und Immunschwäche"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Eleutherococcus, Avena sativa, Kalium phosphoricum (Erschöpfung, NNS)"
+    ]
+  },
+  {
+    name: "Ribes nigrum",
+    beiname: "Schwarze Johannisbeere · »Die Widerstandsfähige«",
+    pzn: "PZN 13306226",
+    hauptwirkort: "Immunsystem",
+    planet: "Merkur, Venus, Mars",
+    alchemie: "Sulfur",
+    indikationen: [
+      "IMMUNSYSTEM: Akutmittel bei Infekten, Entzündungen, antiallergisch, oxidativer Stress",
+      "NIERE / BLASE: Nierenbeckenentzündung, Glomerulonephritis, Nierenentzündung",
+      "HAUT / SCHLEIMHAUT: Neurodermitis, Eiterungen, Pleuritis",
+      "ATEMWEGE: Pneumonie, Pleuritis",
+      "PSYCHE / NERVEN: Demenz (mit Juglans regia), Durchblutungsförderung",
+      "ALLERGIEN: Antihistaminisch, Histaminosen (auch mit Betula pubescens)"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Bekannte Allergie gegen Johannisbeergewächse"
+    ],
+    kombinationen: [
+      "Betula pubescens – bei Pfeifferschem Drüsenfieber, nässenden Ekzemen",
+      "Fraxinus excelsior – bei Gicht (mit Salix caprea)",
+      "Rosa canina – Mischung bei chronischen Infekten (Ribes = Akutmittel!)"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Vincetoxicum, Avena sativa, China (Infekte, Drüsenfieber)"
+    ]
+  },
+  {
+    name: "Rosa canina",
+    beiname: "Hagebutte / Hundsrose · »Die Kindliche«",
+    pzn: "PZN 13306232",
+    hauptwirkort: "Hals, Nase, Ohren, Schleimhäute",
+    planet: "Venus, Merkur, Mond",
+    alchemie: "Merkur, Sulfur",
+    indikationen: [
+      "HNO: Halsschmerzen, Schnupfen, Mittelohrentzündung, Sinusitis",
+      "SCHLEIMHAUT: Schleimhautentzündungen allgemein, Parodontose",
+      "BEWEGUNGSAPPARAT: Rückenschmerzen (Knochenhaut), Gelenksentzündungen",
+      "INFEKTE: Chronische Infekte (wenn Ribes nigrum nicht mehr greift), rezidivierende HNO-Infekte",
+      "KINDER: Typisches Kindermittel bei häufigen Erkältungen"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Keine bekannten spezifischen Kontraindikationen"
+    ],
+    kombinationen: [
+      "Ribes nigrum – Kombination: Ribes bei Akutphase, Rosa bei chronischem Verlauf",
+      "Pinus montana – bei HNO-Infekten mit Beteiligung des Halsbereichs",
+      "Betula pubescens – bei Ohrentzündungen, Parodontose"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Salvia officinalis, Belladonna, Eucalyptus, Pelargonium (Halsschmerzen)"
+    ]
+  },
+  {
+    name: "Rubus idaeus",
+    beiname: "Himbeerstrauch · »Die Weibliche«",
+    pzn: "PZN 13306249",
+    hauptwirkort: "Weibliche Organe, Hormone",
+    planet: "Mond, Venus, Mars",
+    alchemie: "Merkur, Sulfur",
+    indikationen: [
+      "GYNÄKOLOGIE: Dysmenorrhoe, Menstruationsbeschwerden, Uterusentzündung, Scheidenentzündung",
+      "HORMONE: Reguliert Funktion der Ovarien, Östrogendominanz, Gelbkörperschwäche, PMS",
+      "PÄDIATRIE: Dreimonatskoliken (mit Ficus carica)",
+      "KNOCHEN: Osteoporose-Prophylaxe",
+      "ENDOMETRIOSE: Mit Vitis vinifera",
+      "NERVEN: Nervenschwäche mit Verkrampfungstendenz, stimmungsaufhellend bei hormonal bedingter Depression"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft (v.a. erstes Trimenon – erst nach Absprache im letzten Trimenon)",
+      "Stillzeit: zurückhaltend einsetzen",
+      "Hormonell bedingte Tumore: individuelle Abwägung erforderlich"
+    ],
+    kombinationen: [
+      "Vaccinium vitis-idaea – bei Regulierung des weiblichen Hormonsystems",
+      "Salix caprea (Blütenknospen) – bei PMS, Amenorrhoe",
+      "Vitis vinifera – bei Endometriose, Myomen",
+      "Ficus carica – bei Dreimonatskoliken"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Agnus castus, Pulsatilla, Angelica archangelica, Veratrum, Silicea (Gelbkörperschwäche)"
+    ]
+  },
+  {
+    name: "Tilia tomentosa",
+    beiname: "Silberlinde · »Die Ausgeglichene«",
+    pzn: "PZN 13306255",
+    hauptwirkort: "Zentrales Nervensystem",
+    planet: "Venus, Mond, Merkur",
+    alchemie: "Merkur, Sulfur",
+    indikationen: [
+      "SCHLAF: Einschlafs- und Durchschlafstörungen (auch bei MS-Patienten – rhythmisiert!)",
+      "NERVEN: Nervöse Erregungszustände, Nervosität, Neuralgien, Ameisenlaufen",
+      "ANGST: Angststörungen, psychovegetative Labilität, paradoxe Symptome",
+      "DARM: Nervöser Durchfall, Reizdarm, Verstopfung (nervös bedingt)",
+      "MENSTRUATION: Krampfartige Menstruationsbeschwerden",
+      "SCHMERZ: Phantomschmerzen, Nervenschmerzen (Ohren)"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Keine bekannten spezifischen Kontraindikationen bei korrekter Dosierung"
+    ],
+    kombinationen: [
+      "Ficus carica – bei Reizdarm, Einschlafproblemen, psychosomatischen Beschwerden",
+      "Salix caprea – bei Angststörungen",
+      "Crataegus oxyacantha – bei nervösem Herzen, Herzrhythmusstörungen"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Ignacia, Chamomilla, Thymus vulgaris (psychisch bedingter Husten)",
+      "Spagyrisch: Crataegus, Convallaria, Melissa, Aurum chloratum (Herzrhythmusstörung)"
+    ]
+  },
+  {
+    name: "Vaccinium myrtillus",
+    beiname: "Heidelbeerstrauch · »Die Fließende«",
+    pzn: "PZN 13306261",
+    hauptwirkort: "Mikrozirkulation, chronische Entzündungen",
+    planet: "Jupiter, Mars",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "MIKROZIRKULATION: Kapillardurchblutung, venöse Ödeme, offenes Bein, Dekubitus",
+      "AUGEN: Grüner und grauer Star, Nachtblindheit, Lichtempfindlichkeit, Kontrastsehen",
+      "DARM: Darmentzündungen (chronisch), Durchfall, Diabetes mellitus",
+      "NIERE / BLASE: Nierenentzündung, Blasenentzündung, Blasenschwäche",
+      "CHRONISCHE ENTZÜNDUNGEN: Stoffwechselanregend, keimreduzierend, adstringierend",
+      "BLUT: Blutreinigend, antidiabetisch"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Bekannte Blutungsneigung (thrombozytenaggregationshemmende Wirkung beachten)"
+    ],
+    kombinationen: [
+      "Corylus avellana + Vitis vinifera – bei offenen Beinen, pAVK",
+      "Olea europaea + Corylus avellana – bei Morbus Alzheimer / Mikrozirkulationsstörungen"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Euphrasia, Chelidonium, Guajacum, Zincum chloratum (Grauer Star)"
+    ]
+  },
+  {
+    name: "Vitis vinifera L.",
+    beiname: "Weinrebe · »Die Langlebige«",
+    pzn: "PZN 13306278",
+    hauptwirkort: "Chronische Entzündungen, Fettstoffwechsel",
+    planet: "Mond, Merkur, Venus",
+    alchemie: "Merkur, Sulfur",
+    indikationen: [
+      "CHRONISCHE ENTZÜNDUNGEN: Colitis ulcerosa, Morbus Crohn (mit Juglans regia, Ficus carica)",
+      "GYNÄKOLOGIE: Myome (verlangsamt Wachstum, stoppt starke Blutungen), Endometriose, Eierstockbeschwerden",
+      "FETTSTOFFWECHSEL: Hypercholesterinämie, erhöhte Blutfettwerte",
+      "NERVEN: Nervenschwäche (mit Juglans regia)",
+      "GEFÄSSE: Venöse Ödeme, offenes Bein, pAVK"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Traubenallergie (selten, aber möglich)"
+    ],
+    kombinationen: [
+      "Rubus idaeus – bei Endometriose, Myomen",
+      "Juglans regia + Ficus carica – bei Morbus Crohn, Colitis",
+      "Vaccinium myrtillus + Corylus avellana – bei pAVK, offenen Beinen"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Agnus castus, Punica granatum, Salvia officinalis (Myome, Hormonstörungen)"
+    ]
+  },
+  {
+    name: "Crataegus oxyacantha",
+    beiname: "Weißdorn · »Die Herzliche«",
+    pzn: "PZN 17870165",
+    hauptwirkort: "Herz-Kreislauf-System, Nervensystem",
+    planet: "Sonne, Venus, Jupiter",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "HERZ: Herzinsuffizienz, Angina Pectoris, Herzarrhythmie, Herzneurosse, Altersherz, Zustand nach Herzinfarkt",
+      "KREISLAUF: Arteriosklerose, Bluthochdruck, niedriger Blutdruck, erhöhter Cholesterinspiegel, Thromboseneigung",
+      "NERVEN: Depressive Verstimmungen, Angststörungen, Nervenschwäche, Schlafstörungen, Nervosität",
+      "ATEMWEGE: Herzbedingte Atemnot",
+      "HORMONE: Schilddrüsenüberfunktion (begleitend)"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Herzglykoside (Dosierungsanpassung beachten)",
+      "Keine Selbstmedikation bei schwerer Herzerkrankung ohne ärztliche Rücksprache"
+    ],
+    kombinationen: [
+      "Olea europaea – bei Bluthochdruck",
+      "Tilia tomentosa – bei nervösem Herzen, Angststörungen",
+      "Cornus sanguinea – bei Herzinsuffizienz und Thromboseneigung"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Crataegus, Convallaria, Melissa, Aurum chloratum natronatum, Ferrum sidereum"
+    ]
+  },
+  {
+    name: "Salix caprea",
+    beiname: "Sal-Weide · »Die Fruchtbare«",
+    pzn: "PZN 17940581",
+    hauptwirkort: "Hormonsystem, Nervensystem, Immunsystem",
+    planet: "Mond, Merkur, Saturn",
+    alchemie: "Merkur, Sal",
+    indikationen: [
+      "MÄNNLICHE KNOSPEN – NERVEN: Nervosität, nervöse Schlafstörungen, Angststörungen, Ischiasbeschwerden",
+      "MÄNNLICHE KNOSPEN – BEWEGUNG: Rheumatische Beschwerden, Arthrose (Fingergelenke!), Arthritis, Fibromyalgie, Gicht",
+      "MÄNNLICHE KNOSPEN – BLASE / PROSTATA: Blasenentzündung, Prostatabeschwerden, Prostataentzündung",
+      "MÄNNLICHE KNOSPEN – IMMUNSYSTEM: Bei hitzigen Erkrankungen, antientzündlich, fiebersenkend, Schwermetallausleitung",
+      "WEIBLICHE KNOSPEN – GYNÄKOLOGIE: Östrogenmangel, PMS, Dysmenorrhoe, Amenorrhoe, Kinderwunsch, Wechseljahrsbeschwerden",
+      "WEIBLICHE KNOSPEN – GALLE: Krampfartige Beschwerden der Gallenblase und Gallengänge"
+    ],
+    kontraindikationen: [
+      "Salicin-Unverträglichkeit / ASS-Allergie (wichtig!)",
+      "Schwangerschaft (vorsichtshalber nicht anwenden)",
+      "Stillzeit"
+    ],
+    kombinationen: [
+      "Vaccinium vitis-idaea + Rubus idaeus – bei Ungleichgewicht des weiblichen Hormonsystems",
+      "Tilia tomentosa – bei Angststörungen",
+      "Fraxinus excelsior + Ribes nigrum – bei Gicht",
+      "Ampelopsis veitchii / Vitis vinifera – bei Fingergelenksarthrose"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Artemisia vulgaris, Pulsatilla, Rosmarinus, Ruta (Amenorrhoe)",
+      "Spagyrisch: Eleutherococcus, Melissa, Mandragora (Reizdarm)"
+    ]
+  },
+  {
+    name: "Vaccinium vitis-idaea",
+    beiname: "Preiselbeere · »Die Reife«",
+    pzn: "PZN 17636564",
+    hauptwirkort: "Hormonsystem, Immunsystem, Darmschleimhaut",
+    planet: "Jupiter, Venus, Mars",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "WECHSELJAHRE: Hitzewallungen, trockene Schleimhäute, Schwitzen, Beschwerden durch Östrogenmangel",
+      "KNOCHEN: Osteoporose, Morbus Bechterew, Calciumaufnahme anregend",
+      "DARM: Obstipation, Durchfall nach Antibiotika, Leaky-Gut-Syndrom, akute/chronische Darmentzündungen",
+      "HARNWEGE: Harnwegsentzündungen, chronisch wiederkehrende Blasenentzündungen, Nephritis, Calciumoxalatsteine prophylaktisch",
+      "GYNÄKOLOGIE: Eierstockzysten, Gebärmuttermyome, Regelbeschwerden",
+      "HAUT: Nekrosen an Finger- und Zehenspitzen, Dermatomyositis",
+      "BINDEGEWEBE: Gegen hyaline Degeneration, Bindegewebsstärkung"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Salicylat-Unverträglichkeit (Preiselbeere enthält Salicylate)"
+    ],
+    kombinationen: [
+      "Rubus idaeus – bei Regulierung des weiblichen Hormonsystems",
+      "Juglans regia – bei geschädigter Darmschleimhaut",
+      "Calluna vulgaris – bei chronischer Blasenentzündung",
+      "Corylus avellana – bei Lungenfibrose"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Equisetum, Tropaeolum, Urtica dioica, Solidago virgaurea (Blasenentzündung)",
+      "Spagyrisch: Symphytum, Silicea, Calcium phosphoricum, Calcium fluoratum (Osteoporose)"
+    ]
+  },
+  {
+    name: "Rosmarinus officinalis",
+    beiname: "Rosmarin · »Die Wärmende«",
+    pzn: "PZN 17870142",
+    hauptwirkort: "Stoffwechsel, Hormonsystem, Leber",
+    planet: "Sonne, Saturn",
+    alchemie: "Sulfur",
+    indikationen: [
+      "LEBER: Das Lebermittel der Gemmotherapie. Fettleber, akute/chronische Leberentzündung, Leberzirrhose, leberprotektiv",
+      "HORMONE: Mangelnde Sexualhormone (Impotenz, Frigidität), Andropause, Menopause, Nebennierenschwäche, Burn-out",
+      "NERVEN: Gedächtnisstärkend, stimmungsaufhellend, Nervosität, Neurasthenie, depressive Verstimmungen",
+      "GEFÄSSE / BLUT: Arteriosklerose, Mikrozirkulationsstörungen, kalte Hände/Füße, niedriger Blutdruck, Anämie",
+      "STOFFWECHSEL: Hypertriglyceridämie, Hypercholesterinämie, Hyperurikämie, Antioxidans",
+      "GALLE: Galletreibend, Gallensteine"
+    ],
+    kontraindikationen: [
+      "Epilepsie (!)",
+      "Bluthochdruck (Vorsicht bei höheren Dosierungen)",
+      "Schwangerschaft und Stillzeit"
+    ],
+    kombinationen: [
+      "Olea europaea – bei Fettleber",
+      "Sequoiadendron giganteum + Quercus petraea – bei vorzeitiger Alterung des Mannes",
+      "Ginkgo biloba – bei Durchblutungsstörungen der Extremitäten",
+      "Viburnum lantana – bei Heuschnupfen"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Eleutherococcus, Avena sativa, Yohimbe, Kalium phosphoricum (Nebennierenschwäche)",
+      "Spagyrisch: Carduus marianus, Mentha piperita, Lycopodium (Leberzirrhose)"
+    ]
+  },
+  {
+    name: "Olea europaea",
+    beiname: "Olivenbaum · »Die Verjüngende«",
+    pzn: "PZN 17870159",
+    hauptwirkort: "Stoffwechsel, Leber, Galle, Kreislauf",
+    planet: "Mond, Saturn, Jupiter",
+    alchemie: "Sulfur, Sal",
+    indikationen: [
+      "KREISLAUF / GEFÄSSE: Arteriosklerose, Angina Pectoris, Bluthochdruck (durch Wirkung auf Gefäße), Hyperviskosität",
+      "STOFFWECHSEL: Metabolisches Syndrom, Diabetes Typ 2, Hypercholesterinämie (senkt LDL/VLDL, erhöht HDL)",
+      "NEUROLOGIE: Morbus Parkinson, Demenz, Morbus Alzheimer, gedächtnisfördernd, Durchblutung Gehirn",
+      "PSYCHE: Zwangsneurosen, Phobien",
+      "ALTERUNG: Altersmittel schlechthin. Leichter Energiespender",
+      "BLUTZUCKER: Blutzuckersenkend"
+    ],
+    kontraindikationen: [
+      "Schwangerschaft und Stillzeit",
+      "Gleichzeitige Gabe von Antihypertensiva (verstärkte Wirkung möglich – ärztliche Kontrolle)",
+      "Olivenallergie (sehr selten)"
+    ],
+    kombinationen: [
+      "Crataegus oxyacantha – bei Bluthochdruck, Angina Pectoris",
+      "Vaccinium myrtillus + Corylus avellana – bei Mikrozirkulationsstörungen, Morbus Alzheimer",
+      "Ginkgo biloba + Rosmarinus officinalis – bei Durchblutungsstörungen der Extremitäten",
+      "Tilia tomentosa – bei Bluthochdruck infolge von Stress",
+      "Prunus dulcis + Ficus carica – bei Gesichtslähmung (Fazialisparese)"
+    ],
+    begleitmittel: [
+      "Spagyrisch: Citrus aurantium, Ginkgo biloba, Rosmarinus, Kalium phosphoricum (Demenz/Alzheimer)",
+      "Spagyrisch: Arnica, Crataegus, Viscum album, Rosmarinus, Vanadium metallicum (Arteriosklerose)"
+    ]
+  }
+];
+
+const stichwortRegister = {
+  "Allergien": "Betula pubescens, Ribes nigrum, Corylus avellana",
+  "Alzheimer / Demenz": "Olea europaea, Vaccinium myrtillus, Juglans regia, Ribes nigrum",
+  "Amenorrhoe": "Salix caprea (♀), Rubus idaeus, Rosmarinus officinalis",
+  "Angststörungen": "Tilia tomentosa, Crataegus oxyacantha, Salix caprea",
+  "Arteriosklerose": "Olea europaea, Crataegus oxyacantha, Rosmarinus officinalis",
+  "Arthrose / Arthritis": "Pinus montana, Fraxinus excelsior, Salix caprea, Juniperus communis",
+  "Asthma / Emphysem": "Corylus avellana",
+  "Bandscheibenbeschwerden": "Pinus montana",
+  "Blasenentzündung": "Vaccinium myrtillus, Vaccinium vitis-idaea, Salix caprea, Juniperus communis",
+  "Bluthochdruck": "Olea europaea, Crataegus oxyacantha",
+  "Burn-out": "Rosmarinus officinalis, Quercus petraea",
+  "Colitis ulcerosa": "Vitis vinifera, Juglans regia, Ficus carica",
+  "Darmflora gestört": "Juglans regia, Vaccinium vitis-idaea",
+  "Depressive Verstimmung": "Betula pubescens, Ficus carica, Tilia tomentosa, Rosmarinus officinalis",
+  "Diabetes mellitus": "Olea europaea, Vaccinium myrtillus",
+  "Dreimonatskoliken": "Ficus carica, Rubus idaeus",
+  "Drüsenfieber (Pfeiffersches)": "Betula pubescens, Ribes nigrum",
+  "Durchblutungsstörungen": "Vaccinium myrtillus, Rosmarinus officinalis, Olea europaea",
+  "Dysmenorrhoe": "Rubus idaeus, Salix caprea (♀), Tilia tomentosa",
+  "Einschlafstörungen": "Tilia tomentosa, Ficus carica",
+  "Endometriose": "Vitis vinifera, Rubus idaeus",
+  "Erschöpfung / Fatigue": "Rosmarinus officinalis, Quercus petraea",
+  "Fettleber": "Rosmarinus officinalis, Olea europaea",
+  "Gallensteine": "Rosmarinus officinalis, Juniperus communis",
+  "Gelbkörperschwäche": "Rubus idaeus, Betula pubescens",
+  "Gicht": "Juniperus communis, Fraxinus excelsior, Salix caprea",
+  "Halsschmerzen": "Rosa canina, Ribes nigrum, Pinus montana",
+  "Hauterkrankungen": "Betula pubescens, Juniperus communis, Ribes nigrum",
+  "Herzinsuffizienz": "Crataegus oxyacantha",
+  "Herzrhythmusstörungen": "Crataegus oxyacantha, Tilia tomentosa",
+  "Hypercholesterinämie": "Olea europaea, Rosmarinus officinalis, Fraxinus excelsior",
+  "Immunschwäche": "Ribes nigrum, Betula pubescens, Quercus petraea",
+  "Kinderwunsch": "Salix caprea (♀), Rubus idaeus",
+  "Leaky-Gut-Syndrom": "Vaccinium vitis-idaea, Juglans regia",
+  "Leberzirrhose": "Rosmarinus officinalis, Juniperus communis",
+  "Menopause / Wechseljahre": "Vaccinium vitis-idaea, Rubus idaeus, Rosmarinus officinalis",
+  "Metabolisches Syndrom": "Olea europaea",
+  "Mikrozirkulation": "Vaccinium myrtillus, Rosmarinus officinalis",
+  "Mittelohrentzündung": "Rosa canina, Betula pubescens, Ribes nigrum, Pinus montana",
+  "Morbus Crohn": "Vitis vinifera, Juglans regia, Ficus carica",
+  "Morbus Parkinson": "Olea europaea, Quercus petraea",
+  "Myome": "Vitis vinifera, Rubus idaeus, Vaccinium vitis-idaea",
+  "Nebennierenschwäche": "Rosmarinus officinalis, Quercus petraea",
+  "Neurodermitis": "Ribes nigrum, Juglans regia",
+  "Nierenentzündung": "Ribes nigrum, Juniperus communis",
+  "Offenes Bein": "Vaccinium myrtillus, Corylus avellana, Vitis vinifera",
+  "Osteoporose": "Pinus montana, Vaccinium vitis-idaea, Rubus idaeus",
+  "pAVK": "Corylus avellana, Vaccinium myrtillus, Vitis vinifera",
+  "Pilzinfektionen": "Juglans regia, Betula pubescens",
+  "PMS": "Rubus idaeus, Salix caprea (♀), Vaccinium vitis-idaea",
+  "Prostatabeschwerden": "Salix caprea (♂)",
+  "Reizdarm": "Ficus carica, Tilia tomentosa",
+  "Restless Legs": "Corylus avellana",
+  "Rheuma": "Salix caprea, Fraxinus excelsior, Juniperus communis",
+  "Schlafstörungen": "Tilia tomentosa, Salix caprea",
+  "Sinusitis": "Rosa canina, Ribes nigrum, Betula pubescens",
+  "Thromboseneigung": "Crataegus oxyacantha, Rosmarinus officinalis",
+  "Wachstumsschmerzen": "Betula pubescens"
+};
+
+// ════════════════════════════════════════════
+//  NAVIGATION AUFBAUEN
+// ════════════════════════════════════════════
+function navAufbauen() {
+  const nav = document.getElementById('navLeiste');
+
+  const dosBtn = document.createElement('button');
+  dosBtn.className = 'nav-btn aktiv';
+  dosBtn.textContent = 'Dosierung';
+  dosBtn.onclick = () => abschnittWechseln('dosierung');
+  nav.appendChild(dosBtn);
+
+  pflanzen.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-btn';
+    btn.textContent = p.name.split(' ')[0];
+    btn.onclick = () => abschnittWechseln(`pflanze-${i}`);
+    nav.appendChild(btn);
+  });
+
+  const regBtn = document.createElement('button');
+  regBtn.className = 'nav-btn';
+  regBtn.textContent = 'Stichwortregister';
+  regBtn.onclick = () => abschnittWechseln('register');
+  nav.appendChild(regBtn);
+}
+
+// ════════════════════════════════════════════
+//  PFLANZENKARTEN GENERIEREN
+// ════════════════════════════════════════════
+function pflanzenkartenGenerieren() {
+  const container = document.getElementById('pflanzen-abschnitte');
+
+  pflanzen.forEach((p, i) => {
+    const abschnitt = document.createElement('div');
+    abschnitt.id = `abschnitt-pflanze-${i}`;
+    abschnitt.className = 'abschnitt';
+
+    const indHTML  = p.indikationen.map(x  => `<li>${x}</li>`).join('');
+    const kontrHTML = p.kontraindikationen.map(x => `<li>${x}</li>`).join('');
+    const kombHTML = p.kombinationen.map(x => `<li>${x}</li>`).join('');
+    const beglHTML = p.begleitmittel.map(x => `<li>${x}</li>`).join('');
+
+    abschnitt.innerHTML = `
+      <div class="heilpflanzen-karte">
+        <div class="pflanze-titel">${p.name}</div>
+        <div class="pflanze-beiname">${p.beiname}</div>
+
+        <div class="pflanzen-meta">
+          <div class="meta-feld">
+            <span class="meta-label">Hauptwirkort</span>
+            <span class="meta-wert">${p.hauptwirkort}</span>
+          </div>
+          <div class="meta-feld">
+            <span class="meta-label">Planetenprinzip</span>
+            <span class="meta-wert">${p.planet}</span>
+          </div>
+          <div class="meta-feld">
+            <span class="meta-label">Alchemisches Prinzip</span>
+            <span class="meta-wert">${p.alchemie}</span>
+          </div>
+          <div class="meta-feld">
+            <span class="meta-label">Pharmazentralnummer</span>
+            <span class="meta-wert">${p.pzn}</span>
+          </div>
+        </div>
+
+        <button class="klapp-btn aktiv">📍 Indikationen <span>▼</span></button>
+        <div class="klapp-inhalt sichtbar">
+          <ul>${indHTML}</ul>
+          <span class="notiz-label">Eigene Notizen zu Indikationen</span>
+          <textarea class="notizfeld" placeholder="Hier eigene Beobachtungen, Fallbeispiele und Erfahrungen aus der Praxis eintragen..."></textarea>
+        </div>
+
+        <button class="klapp-btn kontra">⛔ Kontraindikationen <span>▶</span></button>
+        <div class="klapp-inhalt kontra">
+          <ul>${kontrHTML}</ul>
+          <span class="notiz-label">Eigene Notizen</span>
+          <textarea class="notizfeld" placeholder="Notizen zu Kontraindikationen..."></textarea>
+        </div>
+
+        <button class="klapp-btn">🔗 Bewährte Kombinationen <span>▶</span></button>
+        <div class="klapp-inhalt">
+          <ul>${kombHTML}</ul>
+          <span class="notiz-label">Eigene Notizen</span>
+          <textarea class="notizfeld" placeholder="Notizen zu Kombinationen und Erfahrungen..."></textarea>
+        </div>
+
+        <button class="klapp-btn">🌿 Passende Begleitmittel / Rezepturen <span>▶</span></button>
+        <div class="klapp-inhalt">
+          <ul>${beglHTML}</ul>
+          <span class="notiz-label">Eigene Rezepturen</span>
+          <textarea class="notizfeld" placeholder="Eigene Rezepturen und spagyrische Ergänzungen..."></textarea>
+        </div>
+
+        <button class="klapp-btn">📝 Eigene Notizen &amp; Fallbeispiele <span>▶</span></button>
+        <div class="klapp-inhalt">
+          <span class="notiz-label">Fallbeispiele aus der Praxis</span>
+          <textarea class="notizfeld" style="min-height:120px" placeholder="Fallbeschreibungen, Beobachtungen aus der Praxis, klinische Erfahrungen..."></textarea>
+          <span class="notiz-label">Persönliche Einschätzung</span>
+          <textarea class="notizfeld" placeholder="Persönliche Einschätzung und Bewertung dieses Mittels..."></textarea>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(abschnitt);
+  });
+
+  // Klappmechanismus
+  document.querySelectorAll('.klapp-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      this.classList.toggle('aktiv');
+      const inh = this.nextElementSibling;
+      inh.classList.toggle('sichtbar');
+      this.querySelector('span').textContent = this.classList.contains('aktiv') ? '▼' : '▶';
+    });
+  });
+}
+
+// ════════════════════════════════════════════
+//  STICHWORTREGISTER GENERIEREN
+// ════════════════════════════════════════════
+function registerGenerieren() {
+  const gitter = document.getElementById('register-gitter');
+  Object.entries(stichwortRegister).forEach(([stichwort, mittel]) => {
+    const eintrag = document.createElement('div');
+    eintrag.className = 'register-eintrag';
+    eintrag.innerHTML = `
+      <span class="register-stichwort">${stichwort}</span>
+      <span class="register-mittel">${mittel}</span>
+    `;
+    gitter.appendChild(eintrag);
+  });
+}
+
+// ════════════════════════════════════════════
+//  ABSCHNITT WECHSELN
+// ════════════════════════════════════════════
+function abschnittWechseln(id) {
+  document.querySelectorAll('.abschnitt').forEach(a => a.classList.remove('aktiv'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('aktiv'));
+
+  const navBtns = document.querySelectorAll('.nav-btn');
+
+  if (id === 'dosierung') {
+    document.getElementById('abschnitt-dosierung').classList.add('aktiv');
+    navBtns[0].classList.add('aktiv');
+  } else if (id === 'register') {
+    document.getElementById('abschnitt-register').classList.add('aktiv');
+    navBtns[navBtns.length - 1].classList.add('aktiv');
+  } else {
+    const idx = parseInt(id.split('-')[1]);
+    document.getElementById(`abschnitt-pflanze-${idx}`).classList.add('aktiv');
+    navBtns[idx + 1].classList.add('aktiv');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ════════════════════════════════════════════
+//  SUCHE
+// ════════════════════════════════════════════
+document.getElementById('suchfeld').addEventListener('input', function () {
+  const term = this.value.toLowerCase().trim();
+
+  document.querySelectorAll('.abschnitt').forEach(a => a.classList.remove('aktiv'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('aktiv'));
+
+  if (term === '') {
+    document.getElementById('abschnitt-dosierung').classList.add('aktiv');
+    document.querySelectorAll('.nav-btn')[0].classList.add('aktiv');
+    return;
+  }
+
+  pflanzen.forEach((p, i) => {
+    const text = JSON.stringify(p).toLowerCase();
+    if (text.includes(term)) {
+      document.getElementById(`abschnitt-pflanze-${i}`).classList.add('aktiv');
+      document.querySelectorAll('.nav-btn')[i + 1].classList.add('aktiv');
+    }
+  });
+});
+
+// ════════════════════════════════════════════
+//  INITIALISIEREN
+// ════════════════════════════════════════════
+navAufbauen();
+pflanzenkartenGenerieren();
+registerGenerieren();
+    </script>
+</body>
+</html>
